@@ -225,17 +225,19 @@ function queues_add(
 function queues_del($account) {
 	global $db, $astman, $amp_conf;
 
-	$sql = "DELETE FROM queues_details WHERE id = '$account'";
-	$result = $db->query($sql);
-	if($db->IsError($result)) {
+	$sql = "DELETE FROM queues_details WHERE id = ?";
+	$sth = $db->prepare($sql);
+	$result = $db->execute($sth, [$account]);
+	if ($db->IsError($result)) {
 		die_freepbx($result->getMessage().$sql);
-    }
-	$sql = "DELETE FROM queues_config WHERE extension = '$account'";
-	$result = $db->query($sql);
-	if($db->IsError($result)) {
- 		die_freepbx($result->getMessage().$sql);
-    }
+	}
 
+	$sql = "DELETE FROM queues_config WHERE extension = ?";
+	$sth = $db->prepare($sql);
+	$result = $db->execute($sth, [$account]);
+	if ($db->IsError($result)) {
+		die_freepbx($result->getMessage().$sql);
+	}
 	//remove dynamic memebers from astDB
 	if ($astman) {
 	  $astman->database_deltree('QPENALTY/'.$account);
@@ -273,8 +275,11 @@ function queues_list($listall=false) {
 function queues_get_static_members($account = '') {
 	global $db;
 	if ($account != '') {
-		$sql = "SELECT data FROM queues_details WHERE id = $account AND keyword = 'member' ORDER BY flags";
-		return $db->getCol($sql);
+		$sql = "SELECT data FROM queues_details WHERE id = ? AND keyword = 'member' ORDER BY flags";
+		$sth = $db->prepare($sql);
+		$sth->execute([$account]);
+		$results = $sth->fetchAll(PDO::FETCH_COLUMN);
+		return $results;
 	} else {
 		$sql = "SELECT id, data FROM queues_details WHERE keyword = 'member' ORDER BY id, flags";
 		$res = $db->getAll($sql,DB_FETCHMODE_ASSOC);
@@ -293,10 +298,17 @@ function queues_get($account, $queues_conf_only=false) {
 	    return [];
     }
 
-	$account = q($account);
 	//get all the variables for the queue
-	$sql = "SELECT keyword,data FROM queues_details WHERE id = $account";
-	$results = $db->getAssoc($sql);
+	$sth = $db->prepare("SELECT keyword, data FROM queues_details WHERE id = ?");
+	$sth->execute([$account]);
+	$rows = $sth->fetchAll(PDO::FETCH_NUM);
+	$results = [];
+	if (isset($rows) && !empty($rows)) {
+		foreach ($rows as $row) {
+			$results[$row[0]] = $row[1];
+		}
+	}
+	
 	if (empty($results)) {
 		return [];
 	}
@@ -325,11 +337,15 @@ function queues_get($account, $queues_conf_only=false) {
 	}
 
 	if ($queues_conf_only) {
-		$sql = "SELECT ivr_id, callback_id FROM queues_config WHERE extension = $account";
-		$config = sql($sql, "getRow",DB_FETCHMODE_ASSOC);
+		$sql = "SELECT ivr_id, callback_id FROM queues_config WHERE extension = ?";
+		$sth = $db->prepare($sql);
+		$sth->execute([$account]);
+		$config = $sth->fetch(PDO::FETCH_ASSOC);
 	} else {
-		$sql = "SELECT * FROM queues_config WHERE extension = $account";
-		$config = sql($sql, "getRow",DB_FETCHMODE_ASSOC);
+		$sql = "SELECT * FROM queues_config WHERE extension =?";
+		$sth = $db->prepare($sql);
+		$sth->execute([$account]);
+		$config = $sth->fetch(PDO::FETCH_ASSOC);
 
 		$results['prefix']        = $config['grppre'];
 		$results['alertinfo']     = $config['alertinfo'];

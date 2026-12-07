@@ -44,9 +44,12 @@ function queues_getdestinfo($dest) {
 
 function queues_recordings_usage($recording_id) {
 	$usage_arr = [];
- global $active_modules;
-
-	$results = sql("SELECT `extension`, `descr` FROM `queues_config` WHERE `callconfirm_id` = '$recording_id' OR `agentannounce_id` = '$recording_id' OR `joinannounce_id` = '$recording_id'","getAll",DB_FETCHMODE_ASSOC);
+    global $active_modules;
+	global $db;
+	$sql = "SELECT `extension`, `descr` FROM `queues_config` WHERE `callconfirm_id` = ? OR `agentannounce_id` = ? OR `joinannounce_id` = ?";
+	$sth = $db->prepare($sql);
+	$sth->execute([$recording_id, $recording_id, $recording_id]);
+	$results = $sth->fetchAll(PDO::FETCH_ASSOC);
 	if (empty($results)) {
 		return [];
 	} else {
@@ -60,9 +63,10 @@ function queues_recordings_usage($recording_id) {
 
 function queues_ivr_usage($ivr_id) {
 	$usage_arr = [];
- global $active_modules;
-
-	$results = sql("SELECT `extension`, `descr` FROM `queues_config` WHERE `ivr_id` = '$ivr_id'","getAll",DB_FETCHMODE_ASSOC);
+ 	global $active_modules;
+	global $db;
+	$sql = "SELECT `extension`, `descr` FROM `queues_config` WHERE `ivr_id` = ?";
+	$results = $db->getAll($sql, [$ivr_id], DB_FETCHMODE_ASSOC);
 	if (empty($results)) {
 		return [];
 	} else {
@@ -77,17 +81,23 @@ function queues_check_extensions($exten=true) {
 	global $active_modules;
 
 	$extenlist = [];
+	$params = [];
+	global $db;
 	if (is_array($exten) && empty($exten)) {
 		return $extenlist;
 	}
 	$sql = "SELECT extension, descr FROM queues_config ";
 	if (is_array($exten)) {
-		$sql .= "WHERE extension in ('".implode("','",$exten)."')";
+		$sql .= "WHERE extension in (".implode(",",array_fill(0,count($exten),"?")).")";
+		$params = array_values($exten);
 	}
 	$sql .= " ORDER BY extension";
-	$results = sql($sql,"getAll",DB_FETCHMODE_ASSOC);
+	$results = $db->getAll($sql,$params,DB_FETCHMODE_ASSOC);
 
 	//$type = isset($active_modules['queues']['type'])?$active_modules['queues']['type']:'setup';
+	if (empty($results)) {
+		return [];
+	}
 	foreach ($results as $result) {
 		$thisexten = $result['extension'];
 		$extenlist[$thisexten]['description'] = sprintf(_("Queue: %s"),$result['descr']);
@@ -101,17 +111,19 @@ function queues_check_destinations($dest=true) {
 	global $active_modules;
 
 	$destlist = [];
+	$params = [];
+	global $db;
 	if (is_array($dest) && empty($dest)) {
 		return $destlist;
 	}
 	$sql = "SELECT extension, descr, dest FROM queues_config";
 	if ($dest !== true) {
-		$sql .= " WHERE dest in ('".implode("','",$dest)."')";
+		$sql .= " WHERE dest in (".implode(",",array_fill(0,count($dest),"?")).")";
+		$params = array_values($dest);
 	}
 	$sql .= " ORDER BY extension";
 
-	$results = sql($sql,"getAll",DB_FETCHMODE_ASSOC);
-
+	$results = $db->getAll($sql,$params,DB_FETCHMODE_ASSOC);
 	//$type = isset($active_modules['announcement']['type'])?$active_modules['announcement']['type']:'setup';
 
 	foreach ($results as $result) {
@@ -123,7 +135,8 @@ function queues_check_destinations($dest=true) {
 }
 
 function queue_change_destination($old_dest, $new_dest) {
-	$sql = 'UPDATE queues_config SET dest = "' . $new_dest . '" WHERE dest = "' . $old_dest . '"';
-	sql($sql, "query");
+	global $db;
+	$sql = "UPDATE queues_config SET dest = ? WHERE dest = ?";
+	$sth = $db->prepare($sql);
+	$result = $sth->execute([$new_dest, $old_dest]);
 }
-?>
