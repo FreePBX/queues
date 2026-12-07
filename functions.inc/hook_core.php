@@ -124,8 +124,9 @@ function queues_hookProcess_core($viewing_itemid, $request) {
 					// We got a match, now delete that member from all queues
 					// Strip the penalty from the member
 					$member_to_delete = explode(',',(string) $members[$item]);
-					$sql = "DELETE FROM queues_details WHERE data LIKE '$member_to_delete[0]%'";
-					$result = $db->query($sql);
+					$sql = "DELETE FROM queues_details WHERE data LIKE ?";
+					$sth = $db->prepare($sql);
+					$result = $db->execute($sth, [$member_to_delete[0].'%']);
 					if($db->IsError($result)) {
 						die_freepbx($result->getMessage().$sql);
 					}
