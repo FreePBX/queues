@@ -37,7 +37,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreePBX 2.10.0.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 05:48-0500\n"
+"POT-Creation-Date: 2026-12-14 01:56-0500\n"
 "PO-Revision-Date: 2015-09-18 15:56+0200\n"
 "Last-Translator: Kevin <kevin@qloog.com>\n"
 "Language-Team: Japanese <http://weblate.freepbx.org/projects/freepbx/queues/"
@@ -504,7 +504,7 @@ msgstr ""
 "キューの位置や予想待ち時間をどれぐらいの頻度でアナウンスするか(アナウンス無し"
 "は0)。"
 
-#: functions.inc/destination_registry.php:94
+#: functions.inc/destination_registry.php:104
 msgid "INUSE"
 msgstr "使用中"
 
@@ -875,14 +875,14 @@ msgid ""
 "Queue name must not be blank and must contain only alpha-numeric characters"
 msgstr "キュー名を空欄にすることはできません。英数字のみ記入可能です"
 
-#: functions.inc/destination_registry.php:55
-#: functions.inc/destination_registry.php:70
-#: functions.inc/destination_registry.php:93
+#: functions.inc/destination_registry.php:58
+#: functions.inc/destination_registry.php:74
+#: functions.inc/destination_registry.php:103
 #, php-format
 msgid "Queue: %s"
 msgstr "キュー: %s"
 
-#: functions.inc/destination_registry.php:120
+#: functions.inc/destination_registry.php:132
 #, php-format
 msgid "Queue: %s (%s)"
 msgstr "キュー: %s (%s)"

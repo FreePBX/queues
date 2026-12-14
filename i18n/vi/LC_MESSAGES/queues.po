@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 05:48-0500\n"
+"POT-Creation-Date: 2026-12-14 01:56-0500\n"
 "PO-Revision-Date: 2017-08-08 15:22+0200\n"
 "Last-Translator: PETER <ftek@ymail.com>\n"
 "Language-Team: Vietnamese <http://weblate.freepbx.org/projects/freepbx/"
@@ -510,7 +510,7 @@ msgstr ""
 "Mức độ thường xuyên để thông bao vị trị hàng đợi và thời gian giữ máy dự "
 "kiến ( 0 để vô hiệu Thông báo)."
 
-#: functions.inc/destination_registry.php:94
+#: functions.inc/destination_registry.php:104
 msgid "INUSE"
 msgstr "INUSE"
 
@@ -905,14 +905,14 @@ msgid ""
 "Queue name must not be blank and must contain only alpha-numeric characters"
 msgstr "Tên Hàng đợi không được để trống và chỉ bao gồm các ký tự số- anphabe"
 
-#: functions.inc/destination_registry.php:55
-#: functions.inc/destination_registry.php:70
-#: functions.inc/destination_registry.php:93
+#: functions.inc/destination_registry.php:58
+#: functions.inc/destination_registry.php:74
+#: functions.inc/destination_registry.php:103
 #, php-format
 msgid "Queue: %s"
 msgstr "Hàng đợi: %s"
 
-#: functions.inc/destination_registry.php:120
+#: functions.inc/destination_registry.php:132
 #, php-format
 msgid "Queue: %s (%s)"
 msgstr "Hàng đợi: %s (%s)"

@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreePBX queues\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 05:48-0500\n"
+"POT-Creation-Date: 2026-12-14 01:56-0500\n"
 "PO-Revision-Date: 2011-04-02 23:37+0200\n"
 "Last-Translator: Mikael Carlsson <mickecamino@gmail.com>\n"
 "Language-Team: \n"
@@ -437,7 +437,7 @@ msgstr ""
 "Hur ofta meddelandet om köposition och förväntad väntetid ska sägas (0 för "
 "att stänga av meddelanden)"
 
-#: functions.inc/destination_registry.php:94
+#: functions.inc/destination_registry.php:104
 msgid "INUSE"
 msgstr "ANVÄNDS"
 
@@ -777,14 +777,14 @@ msgid ""
 "Queue name must not be blank and must contain only alpha-numeric characters"
 msgstr "Könamnet kan inte vara tomt och får bara innehålla a-z, A-Z och 0-9"
 
-#: functions.inc/destination_registry.php:55
-#: functions.inc/destination_registry.php:70
-#: functions.inc/destination_registry.php:93
+#: functions.inc/destination_registry.php:58
+#: functions.inc/destination_registry.php:74
+#: functions.inc/destination_registry.php:103
 #, php-format
 msgid "Queue: %s"
 msgstr "Kö: %s"
 
-#: functions.inc/destination_registry.php:120
+#: functions.inc/destination_registry.php:132
 #, php-format
 msgid "Queue: %s (%s)"
 msgstr "Kö: %s (%s)"

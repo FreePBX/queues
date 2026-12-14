@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 05:48-0500\n"
+"POT-Creation-Date: 2026-12-14 01:56-0500\n"
 "PO-Revision-Date: 2016-02-02 18:06+0200\n"
 "Last-Translator: Nicolas Riendeau <freepbx@riendeau.org>\n"
 "Language-Team: French <http://weblate.freepbx.org/projects/freepbx/queues/"
@@ -441,7 +441,7 @@ msgstr ""
 "Fréquence à laquelle on annonce la position dans la file d'attente et le "
 "temps d'attente estimé (0 pour Désactiver les Annonces)."
 
-#: functions.inc/destination_registry.php:94
+#: functions.inc/destination_registry.php:104
 msgid "INUSE"
 msgstr "UTILISÉ"
 
@@ -781,14 +781,14 @@ msgstr ""
 "Le nom de la File d\\'Attente ne doit pas être vide et doit contenir des "
 "caractères alpha-numériques uniquement"
 
-#: functions.inc/destination_registry.php:55
-#: functions.inc/destination_registry.php:70
-#: functions.inc/destination_registry.php:93
+#: functions.inc/destination_registry.php:58
+#: functions.inc/destination_registry.php:74
+#: functions.inc/destination_registry.php:103
 #, php-format
 msgid "Queue: %s"
 msgstr "File d'Attente : %s"
 
-#: functions.inc/destination_registry.php:120
+#: functions.inc/destination_registry.php:132
 #, php-format
 msgid "Queue: %s (%s)"
 msgstr "File d'attente : %s (%s)"

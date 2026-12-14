@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 05:48-0500\n"
+"POT-Creation-Date: 2026-12-14 01:56-0500\n"
 "PO-Revision-Date: 2017-02-20 18:07+0200\n"
 "Last-Translator: Kingvoice <suporte@kingvoice.com.br>\n"
 "Language-Team: Portuguese (Brazil) <http://weblate.freepbx.org/projects/"
@@ -499,7 +499,7 @@ msgstr ""
 "Frequência para anunciar posição na fila e tempo estimado de espera (0 para "
 "Desabilitar Anúncios)."
 
-#: functions.inc/destination_registry.php:94
+#: functions.inc/destination_registry.php:104
 msgid "INUSE"
 msgstr "EM USO"
 
@@ -894,14 +894,14 @@ msgstr ""
 "O nome da fila não deve estar em branco e deve conter apenas caracteres "
 "alfanuméricos"
 
-#: functions.inc/destination_registry.php:55
-#: functions.inc/destination_registry.php:70
-#: functions.inc/destination_registry.php:93
+#: functions.inc/destination_registry.php:58
+#: functions.inc/destination_registry.php:74
+#: functions.inc/destination_registry.php:103
 #, php-format
 msgid "Queue: %s"
 msgstr "Fila: %s"
 
-#: functions.inc/destination_registry.php:120
+#: functions.inc/destination_registry.php:132
 #, php-format
 msgid "Queue: %s (%s)"
 msgstr "Fila: %s (%s)"
