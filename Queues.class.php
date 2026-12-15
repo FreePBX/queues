@@ -17,7 +17,7 @@ class Queues extends FreePBX_Helpers implements BMO {
 		isset($request['name'])?$name = $request['name']:$name='';
 		isset($request['password'])?$password = $request['password']:$password='';
 		isset($request['agentannounce_id'])?$agentannounce_id = $request['agentannounce_id']:$agentannounce_id='';
-		isset($request['prefix'])?$prefix = $request['prefix']:$prefix='';
+		isset($request['prefix'])?$prefix = str_replace(array("\r","\n","\t"), '', $request['prefix']):$prefix='';
 		isset($request['alertinfo'])?$alertinfo = $request['alertinfo']:$alertinfo='';
 		isset($request['rvol_mode'])?$rvol_mode = $request['rvol_mode']:$rvol_mode='dontcare';
 		isset($request['joinannounce_id'])?$joinannounce_id = $request['joinannounce_id']:$joinannounce_id='';

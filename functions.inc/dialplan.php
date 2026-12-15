@@ -82,7 +82,7 @@ function queues_get_config($engine) {
 				$q = queues_get($exten);
 				$c = 'ext-queues';
 				$use_queue_context = $item[3];
-				$grppre = ($q['prefix'] ?? '');
+				$grppre = str_replace(array("\r", "\n", "\t"), '', ($q['prefix'] ?? ''));
 				$alertinfo = ($q['alertinfo'] ?? '');
 				$rvolume = ($q['rvolume'] ?? '');
 				$rvol_mode = ($q['rvol_mode'] ?? 'dontcare');
